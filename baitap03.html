@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess Number Game</title>
+  <!--
+Bài 3: Game đoán số
+Logic:
+- Tạo một số ngẫu nhiên từ 1 đến 100 khi bắt đầu
+- Người dùng nhập số và so sánh với đáp án
+- Thông báo cao/thấp/đúng và đếm số lần đoán
+- Khi đoán đúng thì tạo hiệu ứng pháo hoa bằng CSS animation
+-->
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .firework {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      position: absolute;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from {
+        transform: scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: scale(10);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<h2>Đoán số từ 1 đến 100</h2>
+<input id="guess" type="number">
+<button onclick="check()">Đoán</button>
+<p id="result"></p>
+
+<script>
+    // Tạo số ngẫu nhiên từ 1 đến 100
+  const target = Math.floor(Math.random() * 100) + 1;
+  let tries = 0;
+    // Hàm kiểm tra số người dùng nhập
+  function check() {
+    const value = Number(document.getElementById("guess").value);
+    const result = document.getElementById("result");
+    tries++;
+    // Kiểm tra dữ liệu nhập vào hợp lệ
+    if (!value || value < 1 || value > 100) {
+      result.textContent = "Vui lòng nhập số từ 1-100";
+      return;
+    }
+
+    if (value > target) {
+      result.textContent = "Lớn hơn đáp án!";
+    } else if (value < target) {
+      result.textContent = "Nhỏ hơn đáp án!";
+    } else {
+      result.textContent = `Đúng rồi! Sau ${tries} lần thử 🎉`;
+      firework();
+    }
+  }
+   // Tạo hiệu ứng pháo hoa đơn giản bằng CSS animation
+  function firework() {
+    for (let i = 0; i < 20; i++) {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      fw.style.left = Math.random() * window.innerWidth + "px";
+      fw.style.top = Math.random() * window.innerHeight + "px";
+      document.body.appendChild(fw);
+
+      setTimeout(() => fw.remove(), 1000);
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ảnh Carousel</title>
+  <!--
+    Bài 1: Image Carousel
+    Logic:
+    - Sử dụng biến index để lưu vị trí ảnh hiện tại
+    - Khi bấm next/prev hoặc tự động chạy, index tăng/giảm
+    - Nếu index vượt giới hạn thì quay về đầu hoặc cuối
+    - Dùng CSS transition + transform để tạo hiệu ứng trượt mượt
+    -->
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .carousel {
+      width: 90%;
+      max-width: 600px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    @media (max-width: 600px) {
+      button { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="carousel">
+  <div class="slides" id="slides">
+    <img src="https://picsum.photos/id/101/800/400">
+    <img src="https://picsum.photos/id/102/800/400">
+    <img src="https://picsum.photos/id/103/800/400">
+    <img src="https://picsum.photos/id/104/800/400">
+    <img src="https://picsum.photos/id/105/800/400">
+    <img src="https://picsum.photos/id/106/800/400">
+  </div>
+  <button class="prev" onclick="prevSlide()">‹</button>
+  <button class="next" onclick="nextSlide()">›</button>
+</div>
+
+<script>
+  const slides = document.getElementById("slides");
+  const totalSlides = slides.children.length;
+  let index = 0;    //Lưu vị trí ảnh hiện tại
+
+  function updateSlide() {      //Cập nhật vị trí slide dựa theo index
+    slides.style.transform = `translateX(${-index * 100}%)`;
+  }
+
+  function nextSlide() {
+    index = (index + 1) % totalSlides;
+    updateSlide();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + totalSlides) % totalSlides;
+    updateSlide();
+  }
+
+  setInterval(nextSlide, 3000);
+</script>
+</body>
+</html>

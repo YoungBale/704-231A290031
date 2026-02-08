@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <!--
+    Bài 2: Todo List
+    Logic:
+    - Dùng mảng todo để lưu danh sách công việc
+    - Mỗi lần thêm/xóa/sửa đều cập nhật lại mảng
+    - Dữ liệu được lưu vào LocalStorage để không mất khi tải lại trang
+    - Sau khi thay đổi dữ liệu thì render lại danh sách ra giao diện
+    -->
+
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .todo {
+      width: 400px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 10px;
+    }
+
+    input {
+      padding: 8px;
+      width: 70%;
+    }
+
+    button {
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 5px;
+      margin-bottom: 6px;
+      background: #f0f0f0;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="todo">
+  <div>
+    <input id="taskInput" placeholder="Nhập công việc">
+    <button onclick="addTask()">Thêm</button>
+  </div>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+//Lấy danh sách công việc từ LocalStorage, nếu chưa có thì tạo mảng rỗng
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];  
+// Lưu mảng tasks vào LocalStorage
+  function save() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+ // Hiển thị danh sách công việc ra giao diện
+  function render() {
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span>${task}</span>
+        <button onclick="editTask(${index})">Sửa</button>
+        <button onclick="deleteTask(${index})">Xóa</button>
+      `;
+      list.appendChild(li);
+    });
+  }
+// Thêm công việc mới, không cho nhập rỗng
+  function addTask() {
+    const input = document.getElementById("taskInput");
+    if (input.value.trim() === "") return;
+    tasks.push(input.value);
+    input.value = "";
+    save();
+    render();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    save();
+    render();
+  }
+
+  function editTask(index) {
+    const newTask = prompt("Sửa công việc:", tasks[index]);
+    if (newTask) {
+      tasks[index] = newTask;
+      save();
+      render();
+    }
+  }
+
+  render();
+</script>
+
+</body>
+</html>
